@@ -24,7 +24,8 @@ HmIP devices can be configured by adding a devices sections to your config.json 
                 "hide": true
             },
             "3014F711A000xxxxxxxxxxEF": {
-                "openLatch": true
+                "openLatch": true,
+                "pin": "1234"
             },
             "3014F711A000xxxxxxxxxx22": {
                 "hide": true
