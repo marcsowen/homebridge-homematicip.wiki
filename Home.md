@@ -1,4 +1,4 @@
-Welcome to the homebridge-homematicip!
+Welcome to homebridge-homematicip!
 
 
 # Per device config
