@@ -45,7 +45,6 @@ Some devices have device specific properties:
 | Parameter | Description                                                                                          | Default
 |-----------|------------------------------------------------------------------------------------------------------|-----------
 | openLatch | When unlocking, the lock will be unlocked *and* the latch will be pulled so the door will jump open. | false
-|-----------|------------------------------------------------------------------------------------------------------|-----------
 | pin       | Optional PIN if it was assigned to the lock in HmIP app (Settings / Access authorizations).          | none
 
 Example:
