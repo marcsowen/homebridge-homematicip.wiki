@@ -56,3 +56,16 @@ Example:
             },
 ```
 
+## HmIP-MOD
+
+| Parameter.  | Description                                                | Default
+|-------------|------------------------------------------------------------|-----------
+| lightSwitch | Enables or removes optional light switch from accessory.   | true
+
+Example:
+
+```
+            "3014F711A000xxxxxxxxxxEF": {
+                "lightSwitch": false
+            },
+```
