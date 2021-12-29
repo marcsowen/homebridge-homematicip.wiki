@@ -58,7 +58,7 @@ Example:
 
 ## HmIP-MOD
 
-| Parameter.  | Description                                                | Default
+| Parameter   | Description                                                | Default
 |-------------|------------------------------------------------------------|-----------
 | lightSwitch | Enables or removes optional light switch from accessory.   | true
 
