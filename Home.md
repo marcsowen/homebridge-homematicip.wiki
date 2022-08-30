@@ -70,6 +70,20 @@ Example:
             },
 ```
 
+## Wall Thermostats (HMIP-WTH-2, HmIP-STHD, HmIP-STH, etc.)
+
+| Parameter       | Description                                                                       | Default
+|-----------------|-----------------------------------------------------------------------------------|-----------
+| asClimateSensor | Hide the temperature controls and identify the device as a climate sensor only.   | false
+
+Example:
+
+```
+            "3014F711A000xxxxxxxxxxxx": {
+                "asClimateSensor": true
+            },
+```
+
 ## HmIP-BSL
 
 | Parameter   | Description                                                | Default
@@ -79,7 +93,8 @@ Example:
 Example:
 
 ```
-            "3014F711A000xxxxxxxxxxEF": {
+
+            "3014F711A000xxxxxxxxxxxx": {
                 "simpleSwitch": false
             },
 ```
