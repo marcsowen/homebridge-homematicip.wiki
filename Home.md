@@ -69,3 +69,17 @@ Example:
                 "lightSwitch": false
             },
 ```
+
+## HmIP-BSL
+
+| Parameter   | Description                                                | Default
+|-------------|------------------------------------------------------------|-----------
+| simpleSwitch | True removes the two lightbulb services (top and bottom light) from the accessory.   | false
+
+Example:
+
+```
+            "3014F711A000xxxxxxxxxxEF": {
+                "simpleSwitch": false
+            },
+```
