@@ -95,6 +95,6 @@ Example:
 ```
 
             "3014F711A000xxxxxxxxxxxx": {
-                "simpleSwitch": false
+                "simpleSwitch": true
             },
 ```
