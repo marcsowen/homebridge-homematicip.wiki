@@ -98,3 +98,24 @@ Example:
                 "simpleSwitch": true
             },
 ```
+
+## Multi-mode inputs (HmIPW-DRI16, HmIP-FCI6)
+
+| Parameter        | Description                                                                                                       | Default
+|------------------|-------------------------------------------------------------------------------------------------------------------|-----------
+| separateChannels | Expose every assigned input as an independent HomeKit accessory so each channel can be assigned to its own room. | false
+
+Example:
+
+```
+            "3014F711A000xxxxxxxxxxxx": {
+                "separateChannels": true
+            },
+```
+
+Restart Homebridge after changing this option. The individual channel accessories can then be renamed and assigned to
+rooms in Apple Home. Unassigned inputs remain hidden.
+
+Changing between grouped and separate channels replaces the corresponding HomeKit accessories. Existing room
+assignments, scenes, and automations for those inputs may therefore need to be configured again. Each separated channel
+counts towards the HomeKit limit of 150 accessories per bridge.
