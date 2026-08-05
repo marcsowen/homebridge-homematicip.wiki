@@ -1,11 +1,12 @@
 Welcome to homebridge-homematicip!
 
 
-# Per device config
+# Configuring per-device options in version 2.8.0
 
-HmIP devices can be configured by adding a devices sections to your config.json file, e.g.
+HmIP devices can be configured in the Homebridge UI under **Per-device Options**. Each entry requires the device's
+SGTIN, which Apple Home displays as its serial number. The equivalent `config.json` format uses a `devices` array:
 
-```
+```json
 {
     "bridge": {
         "name": "Homebridge",
@@ -19,27 +20,32 @@ HmIP devices can be configured by adding a devices sections to your config.json 
         "name": "HomematicIP",
         "access_point": "3014F711A000xxxxxxxxxxxx",
         "auth_token": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-        "devices": {
-            "HOME_SECURITY_SYSTEM": {
-                "hide": true
-            },
-            "3014F711A000xxxxxxxxxxEF": {
+        "hideSecuritySystem": true,
+        "devices": [
+            {
+                "id": "3014F711A000xxxxxxxxxxEF",
                 "openLatch": true,
                 "pin": "1234"
             },
-            "3014F711A000xxxxxxxxxx22": {
+            {
+                "id": "3014F711A000xxxxxxxxxx22",
                 "hide": true
             }
-        }
+        ]
     }]
 }
 ```
 
-All devices can be identified by their SGTIN which is the first property (without dashes, all-capital letters). One exception is the Home Security System which is just a pseudo device and therefore has a special SGTIN (HOME_SECURITY_SYSTEM).
+Enter the SGTIN without dashes and using capital letters. To hide the Home Security System, use the separate
+`hideSecuritySystem` option shown in the Homebridge UI.
 
-The devices can be removed by adding a "hide"-Property and setting it to true. After restart, the device will be removed from the HomeKit-Database. The property defaults to false therefore by default, all known devices will be added.
+Upgrading from a version before 2.8.0? Follow the
+[migration guide](Migrating-old-config-json-format) before opening the graphical plugin settings.
 
-Some devices have device specific properties:
+Devices can be removed by setting their `hide` option to `true`. After restarting Homebridge, the device is removed
+from the HomeKit database. The option defaults to `false`, so all supported devices are added by default.
+
+Some devices have device-specific options:
 
 ## HmIP-DLD
 
@@ -50,24 +56,27 @@ Some devices have device specific properties:
 
 Example:
 
-```
-            "3014F711A000xxxxxxxxxxEF": {
-                "openLatch": true
-            },
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxEF",
+    "openLatch": true,
+    "pin": "1234"
+}
 ```
 
 ## HmIP-MOD
 
 | Parameter   | Description                                                | Default
 |-------------|------------------------------------------------------------|-----------
-| lightSwitch | Enables or removes optional light switch from accessory.   | true
+| lightSwitch | Adds the optional light output as a HomeKit switch.         | false
 
 Example:
 
-```
-            "3014F711A000xxxxxxxxxxEF": {
-                "lightSwitch": false
-            },
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxEF",
+    "lightSwitch": true
+}
 ```
 
 ## Wall Thermostats (HMIP-WTH-2, HmIP-STHD, HmIP-STH, etc.)
@@ -78,10 +87,26 @@ Example:
 
 Example:
 
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxxx",
+    "asClimateSensor": true
+}
 ```
-            "3014F711A000xxxxxxxxxxxx": {
-                "asClimateSensor": true
-            },
+
+## Motion Detectors (HmIP-SMI, HmIP-SMO-A, HmIP-SMI55)
+
+| Parameter   | Description                                                          | Default
+|-------------|----------------------------------------------------------------------|--------
+| lightSensor | Add the device's brightness measurement as a HomeKit light sensor.   | false
+
+Example:
+
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxxx",
+    "lightSensor": true
+}
 ```
 
 ## HmIP-BSL
@@ -92,30 +117,59 @@ Example:
 
 Example:
 
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxxx",
+    "simpleSwitch": true
+}
 ```
 
-            "3014F711A000xxxxxxxxxxxx": {
-                "simpleSwitch": true
-            },
-```
+## Weather Sensors (HmIP-SWO-B, HmIP-SWO-PL, HmIP-SWO-PR)
 
-## Multi-mode inputs (HmIPW-DRI16, HmIP-FCI6)
+These options add occupancy-style HomeKit sensors for weather conditions so they can be used in scenes and automations.
 
-| Parameter        | Description                                                                                                       | Default
-|------------------|-------------------------------------------------------------------------------------------------------------------|-----------
-| separateChannels | Expose every assigned input as an independent HomeKit accessory so each channel can be assigned to its own room. | false
+| Parameter               | Applicable devices                          | Description                                      | Default
+|-------------------------|---------------------------------------------|--------------------------------------------------|--------
+| withRainSensor          | HmIP-SWO-PL, HmIP-SWO-PR                    | Indicate when the weather sensor detects rain.   | false
+| withStormSensor         | HmIP-SWO-B, HmIP-SWO-PL, HmIP-SWO-PR       | Indicate when the weather sensor detects a storm. | false
+| withSunshineSensor      | HmIP-SWO-B, HmIP-SWO-PL, HmIP-SWO-PR       | Indicate when the weather sensor detects sunshine.| false
+| withWindSpeedSensor     | HmIP-SWO-B, HmIP-SWO-PL, HmIP-SWO-PR       | Indicate elevated wind speed.                    | false
 
 Example:
 
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxxx",
+    "withRainSensor": true,
+    "withStormSensor": true,
+    "withSunshineSensor": true,
+    "withWindSpeedSensor": true
+}
 ```
-            "3014F711A000xxxxxxxxxxxx": {
-                "separateChannels": true
-            },
+
+## Multichannel inputs and dimmers
+
+The `separateChannels` option is supported by these multichannel devices:
+
+- Inputs: HmIPW-DRI16 and HmIP-FCI6
+- Dimmers: HmIPW-DRD3 and HmIP-DRDI3
+
+| Parameter        | Description                                                                                                                     | Default
+|------------------|---------------------------------------------------------------------------------------------------------------------------------|--------
+| separateChannels | Expose every assigned input or dimmer output as an independent HomeKit accessory so each channel can be assigned to its own room. | false
+
+Example:
+
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxxx",
+    "separateChannels": true
+}
 ```
 
 Restart Homebridge after changing this option. The individual channel accessories can then be renamed and assigned to
-rooms in Apple Home. Unassigned inputs remain hidden.
+rooms in Apple Home. For multichannel input devices, unassigned inputs remain hidden.
 
 Changing between grouped and separate channels replaces the corresponding HomeKit accessories. Existing room
-assignments, scenes, and automations for those inputs may therefore need to be configured again. Each separated channel
+assignments, scenes, and automations for those channels may therefore need to be configured again. Each separated channel
 counts towards the HomeKit limit of 150 accessories per bridge.
