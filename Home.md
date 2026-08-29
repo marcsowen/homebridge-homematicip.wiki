@@ -1,7 +1,7 @@
 Welcome to homebridge-homematicip!
 
 
-# Configuring per-device options in version 2.8.0
+# Configuring per-device options
 
 HmIP devices can be configured in the Homebridge UI under **Per-device Options**. Each entry requires the device's
 SGTIN, which Apple Home displays as its serial number. The equivalent `config.json` format uses a `devices` array:
@@ -108,6 +108,27 @@ Example:
     "lightSensor": true
 }
 ```
+
+## HmIP-SRH
+
+By default, the rotary handle sensor appears as a three-state HomeKit window: closed, tilted, or open. The optional
+contact-sensor representation is useful for simpler Siri queries and automations that only need closed or not closed.
+
+| Parameter       | Description                                                                                                      | Default
+|-----------------|------------------------------------------------------------------------------------------------------------------|--------
+| asContactSensor | Replace the window service with a read-only contact sensor. Closed means contact detected; tilted or open means contact not detected. | false
+
+Example:
+
+```json
+{
+    "id": "3014F711A000xxxxxxxxxxxx",
+    "asContactSensor": true
+}
+```
+
+Restart Homebridge after changing this option. Switching representations replaces the HomeKit service, so related
+scenes and automations may need to be configured again.
 
 ## HmIP-BSL
 
